@@ -28,7 +28,7 @@ from typing import Any
 # =============================================================================
 # 本地令牌预留位（可选）
 # 推荐直接运行 `python scripts/dual_release.py init`，向导会校验并把令牌安全保存
-# 到本机用户目录 ~/.dual-git-release/（不在仓库内，防止误提交）。
+# 到本机用户目录 ~/.auto-push-git/（不在仓库内，防止误提交）。
 # 如果你更习惯直接填在脚本里，也可把令牌粘贴到下面两个引号中（仅限本机，切勿提交）：
 #
 #   GitHub Personal Access Token（经典令牌，勾选 repo 权限）：
@@ -42,8 +42,9 @@ GITEE_TOKEN = ""
 
 GITHUB_TOKEN_URL = "https://github.com/settings/tokens/new?scopes=repo&description=auto-push-git"
 GITEE_TOKEN_URL = "https://gitee.com/profile/personal_access_tokens/new"
-DEFAULT_SECRETS_DIR = Path.home() / ".dual-git-release"
-SECRETS_DIR_ENV = "DUAL_RELEASE_SECRETS_DIR"
+DEFAULT_SECRETS_DIR = Path.home() / ".auto-push-git"
+SECRETS_DIR_ENV = "AUTO_PUSH_GIT_SECRETS_DIR"
+LEGACY_SECRETS_DIR_ENV = "DUAL_RELEASE_SECRETS_DIR"
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AutoPushGit/1.1"
 
 
@@ -54,9 +55,10 @@ class MissingTokensError(RuntimeError):
 def resolve_secrets_dir(cli_secrets_dir: str | None = None) -> Path:
     if cli_secrets_dir:
         return Path(cli_secrets_dir).expanduser()
-    env_dir = os.environ.get(SECRETS_DIR_ENV, "").strip()
-    if env_dir:
-        return Path(env_dir).expanduser()
+    for env_key in (SECRETS_DIR_ENV, LEGACY_SECRETS_DIR_ENV):
+        env_dir = os.environ.get(env_key, "").strip()
+        if env_dir:
+            return Path(env_dir).expanduser()
     return DEFAULT_SECRETS_DIR
 
 
@@ -941,7 +943,7 @@ def _add_common_flags(target: argparse.ArgumentParser, *, suppress_defaults: boo
     target.add_argument(
         "--secrets-dir",
         default=argparse.SUPPRESS if suppress_defaults else None,
-        help="本地令牌目录（默认读取环境变量 DUAL_RELEASE_SECRETS_DIR 或 ~/.dual-git-release）",
+        help="本地令牌目录（默认读取环境变量 AUTO_PUSH_GIT_SECRETS_DIR 或 ~/.auto-push-git）",
     )
     target.add_argument(
         "--non-interactive",

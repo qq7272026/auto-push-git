@@ -1,5 +1,5 @@
 ---
-name: dual-git-release
+name: auto-push-git
 description: 双平台（GitHub + Gitee）私有源码推送 + 独立公开更新仓发版工具（零 MCP）。当用户说「推送到 GitHub 和 Gitee」「发布新版本」「双平台发版」「建私仓推代码并发布更新」时使用。所有智能体通用。
 ---
 
@@ -7,7 +7,7 @@ description: 双平台（GitHub + Gitee）私有源码推送 + 独立公开更�
 
 ## 0. 硬规则
 
-1. **令牌仅存本机、严禁泄露**：只通过 `scripts/dual_release.py` 从本机目录（`--secrets-dir` / 环境变量 `DUAL_RELEASE_SECRETS_DIR` / `~/.dual-git-release/`）或脚本预留位读取令牌；严禁把令牌打印到回复、写入 `.git/config` 或提交到仓库。
+1. **令牌仅存本机、严禁泄露**：只通过 `scripts/dual_release.py` 从本机目录（`--secrets-dir` / 环境变量 `AUTO_PUSH_GIT_SECRETS_DIR` / `~/.auto-push-git/`）或脚本预留位读取令牌；严禁把令牌打印到回复、写入 `.git/config` 或提交到仓库。
 2. **源码私仓与更新公开仓分离**：默认源码推私有仓（`--source-repo`），成品安装包与 `latest.json` 发到独立公开更新仓（`--updates-repo`），确保客户端匿名下载更新且源码不外泄。
 3. **发版前确认用户意图**：仅在用户明确要求建仓、推送或发布时执行远端写入。
 4. **首次运行缺少令牌时立刻引导**：若命令返回退出码 `2`（未配置令牌），把脚本输出的两个官方令牌获取链接与本地填写方式直接转告用户，等用户填好后再运行 `check-tokens` 继续。
@@ -17,7 +17,7 @@ description: 双平台（GitHub + Gitee）私有源码推送 + 独立公开更�
 主脚本位于本技能目录下的 `scripts/dual_release.py`（纯 Python 3 标准库，零依赖）。执行前先把 `$S` 指向本机安装路径：
 
 ```powershell
-# 0) 首次配置令牌（交互引导并校验保存到 ~/.dual-git-release/）
+# 0) 首次配置令牌（交互引导并校验保存到 ~/.auto-push-git/）
 python $S init
 
 # 1) 检查令牌与账号（只输出用户名，不输出令牌）

@@ -40,19 +40,19 @@
 
 ```bash
 # Antigravity
-git clone https://github.com/qq7272026/auto-push-git.git ~/.gemini/config/skills/dual-git-release
+git clone https://github.com/qq7272026/auto-push-git.git ~/.gemini/config/skills/auto-push-git
 
 # DSH
-git clone https://github.com/qq7272026/auto-push-git.git ~/.dsh/skills/dual-git-release
+git clone https://github.com/qq7272026/auto-push-git.git ~/.dsh/skills/auto-push-git
 
 # Claude Code
-git clone https://github.com/qq7272026/auto-push-git.git ~/.claude/skills/dual-git-release
+git clone https://github.com/qq7272026/auto-push-git.git ~/.claude/skills/auto-push-git
 ```
 
 国内访问慢可直接使用 Gitee 镜像：
 
 ```bash
-git clone https://gitee.com/huoquans/auto-push-git.git ~/.dsh/skills/dual-git-release
+git clone https://gitee.com/huoquans/auto-push-git.git ~/.dsh/skills/auto-push-git
 ```
 
 ---
@@ -76,16 +76,16 @@ git clone https://gitee.com/huoquans/auto-push-git.git ~/.dsh/skills/dual-git-re
 python scripts/dual_release.py init
 ```
 
-按提示粘贴两个令牌（隐藏输入），脚本会自动在线校验账号有效性，并保存到用户本机目录 `~/.dual-git-release/`（不在任何代码仓库内，天然避免误提交）。
+按提示粘贴两个令牌（隐藏输入），脚本会自动在线校验账号有效性，并保存到用户本机目录 `~/.auto-push-git/`（不在任何代码仓库内，天然避免误提交）。
 
 #### 方式 B：手动创建本机令牌文件 / 指定目录
 
-在 `~/.dual-git-release/` 下创建两个纯文本文件，各自填入对应令牌：
+在 `~/.auto-push-git/` 下创建两个纯文本文件，各自填入对应令牌：
 
-- `~/.dual-git-release/github-token.txt`
-- `~/.dual-git-release/gitee-token.txt`
+- `~/.auto-push-git/github-token.txt`
+- `~/.auto-push-git/gitee-token.txt`
 
-如果希望放在自定义路径，可设置环境变量 `DUAL_RELEASE_SECRETS_DIR` 或命令行传入 `--secrets-dir <目录>`。
+如果希望放在自定义路径，可设置环境变量 `AUTO_PUSH_GIT_SECRETS_DIR` 或命令行传入 `--secrets-dir <目录>`。
 
 #### 方式 C：填入脚本顶部预留位（仅限本机）
 
@@ -100,7 +100,7 @@ GITEE_TOKEN = ""
 
 ### 令牌读取优先级
 
-`--secrets-dir` / 环境变量 `DUAL_RELEASE_SECRETS_DIR` ＞ 环境变量 `GITHUB_TOKEN` / `GITEE_TOKEN` ＞ `~/.dual-git-release/` ＞ 脚本顶部预留位。
+`--secrets-dir` / 环境变量 `AUTO_PUSH_GIT_SECRETS_DIR` ＞ 环境变量 `GITHUB_TOKEN` / `GITEE_TOKEN` ＞ `~/.auto-push-git/` ＞ 脚本顶部预留位。
 
 ---
 
